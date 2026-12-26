@@ -1,0 +1,12 @@
+<resources>
+<string name="app_name">گفتار</string>
+<string name="service_name">Goftar • گفتار</string>
+<string name="description">برای نمایش دکمهٔ شناور و وارد کردن گفتار شما در کادر تایپ فعال. گفتار محتوای پنجره‌ها را نمی‌خواند و صدا را به سرور نمی‌فرستد. ضبط فقط با لمس دکمه شروع می‌شود.</string>
+<style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+ <item name="android:fontFamily">sans</item>
+ <item name="android:colorAccent">#00695C</item>
+ <item name="android:windowBackground">#F1F6F5</item>
+ <item name="android:statusBarColor">#F1F6F5</item>
+ <item name="android:windowLightStatusBar">true</item>
+</style>
+</resources>

@@ -1,0 +1,4 @@
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+ android:description="@string/description" android:accessibilityFeedbackType="feedbackGeneric"
+ android:canRetrieveWindowContent="false" android:canPerformGestures="false"
+ android:accessibilityFlags="flagInputMethodEditor" android:notificationTimeout="100"/>
