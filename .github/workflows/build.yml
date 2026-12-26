@@ -12,7 +12,13 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - name: Download exact source revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/tarball/$GITHUB_SHA" > "$RUNNER_TEMP/goftar.tar.gz"
+          tar -xzf "$RUNNER_TEMP/goftar.tar.gz" --strip-components=1
+          test -f core/Cargo.toml
       - name: Install Windows toolchain
         run: |
           sudo apt-get update
@@ -35,7 +41,13 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
-      - uses: actions/checkout@v4
+      - name: Download exact source revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/tarball/$GITHUB_SHA" > "$RUNNER_TEMP/goftar.tar.gz"
+          tar -xzf "$RUNNER_TEMP/goftar.tar.gz" --strip-components=1
+          test -f core/Cargo.toml
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
