@@ -1,0 +1,56 @@
+# Local build outputs and IDE state
+target/
+build/
+.gradle/
+.idea/
+.vscode/
+*.iml
+local.properties
+*.o
+*.obj
+*.pdb
+*.exe
+*.dll
+*.apk
+*.aab
+*.idsig
+*.zip
+*.rar
+*.part
+
+# Signing material and local configuration
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+key.properties
+keystore.properties
+signing.properties
+.env
+.env.*
+!.env.example
+/sdk/
+/sdk-env
+/env
+
+# Downloaded speech models and local audio samples
+*.tzf
+*.tzf.gz
+*.safetensors
+*.onnx
+*.onnx.gz
+!android/assets/silero_vad.onnx.gz
+*.pcm
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.ogg
+*.log
+
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
