@@ -1,0 +1,62 @@
+name: Build Goftar
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Windows toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-mingw-w64-x86-64
+          rustup target add x86_64-pc-windows-gnu
+      - name: Test recognition core and desktop logic
+        run: |
+          cargo test --manifest-path core/Cargo.toml --lib --features windows-dictation
+          cd windows
+          cargo test --locked
+      - name: Build Windows x64
+        working-directory: windows
+        run: cargo build --locked --release --target x86_64-pc-windows-gnu
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Goftar-Windows-x64
+          path: windows/target/x86_64-pc-windows-gnu/release/Goftar.exe
+          if-no-files-found: error
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install Android toolchain
+        run: |
+          rustup target add aarch64-linux-android
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018"
+      - name: Test core
+        run: cargo test --manifest-path core/Cargo.toml --lib
+      - name: Build ARM64 test APK with a temporary signing key
+        working-directory: android
+        run: |
+          export NDK_HOME="$ANDROID_HOME/ndk/27.2.12479018"
+          export KEYSTORE="$RUNNER_TEMP/goftar.p12"
+          export KEYPASS="$(openssl rand -hex 24)"
+          echo "::add-mask::$KEYPASS"
+          keytool -genkeypair -keystore "$KEYSTORE" -storepass:env KEYPASS -alias test -dname "CN=Goftar CI" -keyalg RSA -keysize 3072 -validity 3650
+          bash build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Goftar-Android-arm64-test
+          path: Goftar-1.1.apk
+          if-no-files-found: error
