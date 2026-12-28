@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="ir.goftar.voice" android:versionCode="2" android:versionName="1.1">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="ir.goftar.voice" android:versionCode="3" android:versionName="1.2">
  <uses-sdk android:minSdkVersion="33" android:targetSdkVersion="35"/>
  <uses-permission android:name="android.permission.INTERNET"/>
  <uses-permission android:name="android.permission.RECORD_AUDIO"/>
@@ -9,6 +9,7 @@
  <activity android:name=".Home" android:exported="true" android:launchMode="singleTop">
  <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
  </activity>
+ <activity android:name=".Start" android:exported="false" android:excludeFromRecents="true" android:taskAffinity="ir.goftar.voice.start" android:theme="@style/StartTheme"/>
  <service android:name=".Voice" android:exported="false" android:foregroundServiceType="microphone"/>
  <service android:name=".Bubble" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" android:exported="true" android:label="@string/service_name">
  <intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter>

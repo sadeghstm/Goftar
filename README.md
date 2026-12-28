@@ -1,6 +1,6 @@
 # گفتار | Goftar
 
-گفتار صدای میکروفون را روی دستگاه به متن تبدیل می‌کند و آن را در کادر فعال می‌نویسد. برای استفادهٔ آفلاین ابتدا مدل موردنیاز را دریافت کنید. این مخزن شامل سورس ویندوز ۲٫۰ و اندروید ۱٫۱ است.
+گفتار صدای میکروفون را روی دستگاه به متن تبدیل می‌کند و آن را در کادر فعال می‌نویسد. برای استفادهٔ آفلاین ابتدا مدل موردنیاز را دریافت کنید. این مخزن شامل سورس ویندوز ۲٫۰ و اندروید ۱٫۲ است.
 
 | نسخه | راه‌اندازی | راهنما |
 | --- | --- | --- |
@@ -12,7 +12,7 @@
 ## مدل‌ها و حریم خصوصی
 
 - مدل مشترک فارسی و انگلیسی با نام en-fa عرضه می‌شود. در ویندوز می‌توان مدل اختصاصی فارسی یا مدل چندزبانهٔ انگلیسی را هم انتخاب کرد.
-- ویندوز در صورت خطای دریافت از گیت‌هاب، Hugging Face را امتحان می‌کند. اندروید ۱٫۱ از گیت‌هاب یا فایل انتخابی روی گوشی استفاده می‌کند. [فهرست مدل‌های اندروید](android/assets/models.tsv) اندازه و SHA-256 هر فایل را نشان می‌دهد.
+- ویندوز در صورت خطای دریافت از گیت‌هاب، Hugging Face را امتحان می‌کند. اندروید ۱٫۲ از گیت‌هاب یا فایل انتخابی روی گوشی استفاده می‌کند. [فهرست مدل‌های اندروید](android/assets/models.tsv) اندازه و SHA-256 هر فایل را نشان می‌دهد.
 - برنامه‌ها صدا را برای تبدیل به متن به سرور نمی‌فرستند. برنامهٔ مقصد می‌تواند متن واردشده را ذخیره کند. هنگام وارد کردن گذرواژه یا اطلاعات حساس از گفتار استفاده نکنید.
 
 ## Build from source
@@ -40,7 +40,7 @@ cd android
 bash build.sh
 ```
 
-The script writes Goftar-1.1.apk in the repository root. To also bundle Persian and English, set BUNDLED_MODEL to the absolute path of the original en-fa.tzf.gz before running the script. A build signed with a different key cannot update an existing installation in place.
+The script writes Goftar-1.2.apk in the repository root. To also bundle Persian and English, set BUNDLED_MODEL to the absolute path of the original en-fa.tzf.gz before running the script. A build signed with a different key cannot update an existing installation in place.
 
 ### Tests
 

@@ -22,10 +22,10 @@ sign(){
  apksigner sign --ks "$KEYSTORE" --ks-pass env:KEYPASS --key-pass env:KEYPASS --out "../$1.apk" build/aligned.apk
  apksigner verify --verbose "../$1.apk"
 }
-sign Goftar-1.1
+sign Goftar-1.2
 if [ -n "${BUNDLED_MODEL:-}" ];then
  cp "$BUNDLED_MODEL" build/assets/bilingual.bin
  (cd build;zip -0q base.apk assets/bilingual.bin)
- sign Goftar-1.1-FA-EN
+ sign Goftar-1.2-FA-EN
  rm build/assets/bilingual.bin
 fi
